@@ -38,10 +38,17 @@ public class WordProcessor implements Counter {
     @Override
     public int countWords(String sentence) {
         // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
+        if (sentence == null) {
+            sentence = this.text;
+        }
 
         // TODO [Step 2.1]: If sentence is empty, return 0; otherwise split on spaces.
         // Hint: return sentence.split(" ").length;
-        return 0;
+        if (sentence.isEmpty()) {
+            return 0;
+        }
+
+        return sentence.split(" ").length;
     }
 
     /**
@@ -53,7 +60,10 @@ public class WordProcessor implements Counter {
      */
     @Override
     public int countLetters(String sentence) {
-        // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
+        // TODO [Step 3.3]: If sentence == null, assign sentence = this.text
+        if (sentence == null) {
+            sentence = this.text;
+        }
 
         // TODO [Step 2.2]: Loop through character indices and count Character.isLetter(ch)
         // Hint:
@@ -62,9 +72,13 @@ public class WordProcessor implements Counter {
         //     if (Character.isLetter(sentence.charAt(i))) letters++;
         // }
         // return letters;
-        return 0;
-    }
+        int letters = 0;
+        for (int i = 0; i < sentence.length(); i++) {
+            if (Character.isLetter(sentence.charAt(i))) letters++;
+        }
 
+        return letters;
+    }
     /**
      * Returns the total character length of the sentence (including spaces).
      * In Step 3: If sentence is null, fall back to this.text.
@@ -75,8 +89,11 @@ public class WordProcessor implements Counter {
     @Override
     public int getLength(String sentence) {
         // TODO [Step 3.3]: If sentence == null, assign sentence = this.text;
+        if (sentence == null) {
+            sentence = this.text;
+        }
 
         // TODO [Step 2.3]: Return sentence.length()
-        return 0;
+        return sentence.length();
     }
 }
