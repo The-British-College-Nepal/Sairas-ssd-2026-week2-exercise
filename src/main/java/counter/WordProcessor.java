@@ -93,7 +93,7 @@ public class WordProcessor implements Counter {
             sentence = this.text;
         }
 
-        // TODO [Step 2.3]: Return sentence.length()
+        // TODO [Step 2.3]: Return sentence.length()()())()()
         return sentence.length();
     }
 }
